@@ -10,12 +10,17 @@ socket.on("connect", () => {
 socket.on("usersUpdated", (callback) => {
   connectedUsers = callback;
   document.getElementById("userList").innerHTML = connectedUsers
-    .map((userId) => `<p>${userId}</p>`)
+    .map(
+      (userId) =>
+        `<p style="color: #fff;">${userId}${
+          userId == socket.id ? " <span style='color: #ff0;'>(Eu)</span>" : ""
+        }</p>`
+    )
     .join("");
 });
 
 document.querySelector("#app").innerHTML = `
-  <div>
+  <div class="container">
     <div id="userList"></div>
     <h1>Jogo da velha</h1>
 
